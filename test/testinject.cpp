@@ -89,14 +89,33 @@ bool testinject(vrtlfi::td::TDentry &target, vrtlfi::td::TD_API &api, std::funct
             continue;
         }
 
+        // Check diff immediately after injection (cycle 0)
+        out << "\033[1;36m[Cycle 0 - Injection point]\033[0m" << std::endl;
         if (check_diff(&target) != 0)
         {
-            out << "|-> \033[0;31mFailed\033[0m - DIFF problematic." << std::endl;
+            out << "|-> \033[0;31mFailed\033[0m - DIFF problematic at injection point." << std::endl;
             ret = false;
             continue;
         }
 
-        out << "|-> \033[0;32mPassed\033[0m" << std::endl;
+        // Observe fault propagation over multiple cycles
+        const int observation_cycles = 10;
+        for (int cycle = 1; cycle <= observation_cycles; ++cycle)
+        {
+            clockspin(1);
+            out << "\033[1;36m[Cycle " << cycle << " - Propagation]\033[0m" << std::endl;
+            if (check_diff(&target) != 0)
+            {
+                out << "|-> \033[0;31mFailed\033[0m - DIFF problematic at cycle " << cycle << "." << std::endl;
+                ret = false;
+                break;
+            }
+        }
+
+        if (ret)
+        {
+            out << "|-> \033[0;32mPassed\033[0m (observed " << observation_cycles << " propagation cycles)" << std::endl;
+        }
     }
     return ret;
 }

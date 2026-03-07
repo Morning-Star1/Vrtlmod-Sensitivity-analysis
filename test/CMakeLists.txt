@@ -17,6 +17,8 @@
 cmake_minimum_required(VERSION 3.15)
 
 if(BUILD_TESTING)
+    # ########### 核心修改1：定义正确的Verilator头文件目录（本地真实路径）###########
+    set(VERILATOR_INCLUDE_DIRECTORY "/home/eda/桌面/wml/vrtlmod/verilator_install/share/verilator/include" CACHE PATH "Verilator include directory")
     list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_BINARY_DIR})
     list(APPEND CMAKE_PREFIX_PATH ${CMAKE_CURRENT_BINARY_DIR})
 
@@ -104,7 +106,7 @@ if(BUILD_TESTING)
     add_library(${PROJECT_NAME}-test-cc_vrtlmod SHARED
         EXCLUDE_FROM_ALL
         ${COUT}
-        ${VERILATOR_INCLUDE_DIRECTORY}/verilated.cpp
+        /home/eda/桌面/wml/vrtlmod/verilator_install/share/verilator/include/verilated.cpp
         ${GENERATED_API_SRCS}
     )
     target_include_directories(${PROJECT_NAME}-test-cc_vrtlmod PUBLIC
@@ -124,13 +126,12 @@ if(BUILD_TESTING)
     )
 
     # VERILATE to SystemC VRTL
-
     set(SC_SUBDIR ${CMAKE_CURRENT_BINARY_DIR}/sc_obj_dir)
 
     find_package(SystemCLanguage REQUIRED)
     get_target_property(SYSTEMC_INCLUDE_DIRS SystemC::systemc INTERFACE_INCLUDE_DIRECTORIES)
     set(SystemC_LIBRARIES SystemC::systemc)
-    set(SYSTEMC_INCLUDE_DIRS ${SYSTEMC_INCLUDE_DIRS} PARENT_SCOPE) # <-- allow propagation of vrtlmod-buildtime-systemc into vrtlmod-config.cmake script 
+    set(SYSTEMC_INCLUDE_DIRS ${SYSTEMC_INCLUDE_DIRS} PARENT_SCOPE)
 
     set(DUT_NAME fiapp)
     verilate(sc-null
@@ -170,7 +171,7 @@ if(BUILD_TESTING)
     add_library(${PROJECT_NAME}-test-sc_vrtlmod SHARED
         EXCLUDE_FROM_ALL
         ${SCOUT}
-        ${VERILATOR_INCLUDE_DIRECTORY}/verilated.cpp
+        /home/eda/桌面/wml/vrtlmod/verilator_install/share/verilator/include/verilated.cpp
         ${GENERATED_API_SRCS}
     )
     target_include_directories(${PROJECT_NAME}-test-sc_vrtlmod PUBLIC
@@ -191,6 +192,121 @@ if(BUILD_TESTING)
     )
     target_link_libraries(${PROJECT_NAME}-test-sc PUBLIC
         ${PROJECT_NAME}-test-sc_vrtlmod
+    )
+
+    # ========== Router Project Configuration ==========
+    set(ROUTER_DUT_NAME router_top)
+    set(ROUTER_SUBDIR ${CMAKE_CURRENT_BINARY_DIR}/router_sc_obj_dir)
+
+    verilate(sc-null
+        SYSTEMC
+        TOP_MODULE ${ROUTER_DUT_NAME}
+        DIRECTORY ${ROUTER_SUBDIR}
+        SOURCES
+            ${TDIR}/fiapp/router_top.v
+            ${TDIR}/fiapp/packet_parser.v
+            ${TDIR}/fiapp/alu_engine.v
+            ${TDIR}/fiapp/output_buffer.v
+        VERILATOR_ARGS ${VERILATE_ARGS}
+    )
+
+    file(GLOB ROUTER_SCIN ${ROUTER_SUBDIR}/*)
+    string(REPLACE "${ROUTER_SUBDIR}/" ";${ROUTER_SUBDIR}/vrtlmod/" ROUTER_SCOUT ${ROUTER_SCIN})
+
+    set(ROUTER_GENERATED_API_SRCS
+        ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmodapi.cpp
+        ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmod_diffapi.cpp
+        ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmod_diffapi_compare_fast.cpp
+        ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmod_diffapi_compare.cpp
+        ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmod_diffapi_compute.cpp
+    )
+
+    string(REPLACE ";" " " ROUTER_SCIN_STR "${ROUTER_SCIN}")
+    add_custom_command(
+        OUTPUT ${ROUTER_SCOUT} ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmodapi.hpp ${ROUTER_GENERATED_API_SRCS}
+        DEPENDS sc-null ${PROJECT_NAME}-bin
+        COMMAND ${PROJECT_BINARY_DIR}/${PROJECT_NAME} ARGS --systemc --out=${ROUTER_SUBDIR}/vrtlmod ${ROUTER_SCIN} -v -- ${LLVM_TOOLS_BINARY_DIR}/clang++ -Wno-null-character -xc++ -stdlib=libstdc++ -std=c++${CMAKE_CXX_STANDARD} -I${ROUTER_SUBDIR}/vrtlmod -I${VERILATOR_INCLUDE_DIRECTORY} -I${VERILATOR_INCLUDE_DIRECTORY}/vltstd -I${CLANG_INCLUDE_DIRS} -I${SYSTEMC_INCLUDE_DIRS}
+        COMMENT "executing vrtlmod for router: ${PROJECT_BINARY_DIR}/${PROJECT_NAME} --systemc --out=${ROUTER_SUBDIR}/vrtlmod ${ROUTER_SCIN_STR}"
+        WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+    )
+
+    add_library(${PROJECT_NAME}-router-sc_vrtlmod SHARED
+        EXCLUDE_FROM_ALL
+        ${ROUTER_SCOUT}
+        /home/eda/桌面/wml/vrtlmod/verilator_install/share/verilator/include/verilated.cpp
+        ${ROUTER_GENERATED_API_SRCS}
+    )
+    target_include_directories(${PROJECT_NAME}-router-sc_vrtlmod PUBLIC
+        ${ROUTER_SUBDIR}/vrtlmod
+        ${VERILATOR_INCLUDE_DIRECTORY}
+        ${VERILATOR_INCLUDE_DIRECTORY}/vltstd
+        ${SYSTEMC_INCLUDE_DIRS}
+        ${TDIR}
+    )
+    target_link_libraries(${PROJECT_NAME}-router-sc_vrtlmod PUBLIC
+        ${SystemC_LIBRARIES}
+    )
+
+    # ========== Router Sensitivity Test Executable ==========
+    add_executable(${PROJECT_NAME}-router-sensitivity-test
+        EXCLUDE_FROM_ALL
+        ${TDIR}/fiapp/router_sensitivity_test.cpp
+        ${TDIR}/sensitivity_analysis.cpp
+    )
+    target_link_libraries(${PROJECT_NAME}-router-sensitivity-test PUBLIC
+        ${PROJECT_NAME}-router-sc_vrtlmod
+    )
+    target_include_directories(${PROJECT_NAME}-router-sensitivity-test PRIVATE
+        ${ROUTER_SUBDIR}/vrtlmod
+        ${VERILATOR_INCLUDE_DIRECTORY}
+        ${VERILATOR_INCLUDE_DIRECTORY}/vltstd
+        ${SYSTEMC_INCLUDE_DIRS}
+        ${TDIR}
+    )
+
+    # ========== Router Debug Test Executable ==========
+    add_executable(${PROJECT_NAME}-router-debug-test
+        EXCLUDE_FROM_ALL
+        ${TDIR}/fiapp/router_debug_test.cpp
+    )
+    target_link_libraries(${PROJECT_NAME}-router-debug-test PUBLIC
+        ${PROJECT_NAME}-router-sc_vrtlmod
+    )
+    target_include_directories(${PROJECT_NAME}-router-debug-test PRIVATE
+        ${ROUTER_SUBDIR}/vrtlmod
+        ${VERILATOR_INCLUDE_DIRECTORY}
+        ${VERILATOR_INCLUDE_DIRECTORY}/vltstd
+        ${SYSTEMC_INCLUDE_DIRS}
+    )
+
+    # ========== Router Minimal Test Executable ==========
+    add_executable(${PROJECT_NAME}-router-minimal-test
+        EXCLUDE_FROM_ALL
+        ${TDIR}/fiapp/router_minimal_test.cpp
+    )
+    target_link_libraries(${PROJECT_NAME}-router-minimal-test PUBLIC
+        ${PROJECT_NAME}-router-sc_vrtlmod
+    )
+    target_include_directories(${PROJECT_NAME}-router-minimal-test PRIVATE
+        ${ROUTER_SUBDIR}/vrtlmod
+        ${VERILATOR_INCLUDE_DIRECTORY}
+        ${VERILATOR_INCLUDE_DIRECTORY}/vltstd
+        ${SYSTEMC_INCLUDE_DIRS}
+    )
+
+    # ========== Router State Debug Test Executable ==========
+    add_executable(${PROJECT_NAME}-router-state-debug-test
+        EXCLUDE_FROM_ALL
+        ${TDIR}/fiapp/router_state_debug_test.cpp
+    )
+    target_link_libraries(${PROJECT_NAME}-router-state-debug-test PUBLIC
+        ${PROJECT_NAME}-router-sc_vrtlmod
+    )
+    target_include_directories(${PROJECT_NAME}-router-state-debug-test PRIVATE
+        ${ROUTER_SUBDIR}/vrtlmod
+        ${VERILATOR_INCLUDE_DIRECTORY}
+        ${VERILATOR_INCLUDE_DIRECTORY}/vltstd
+        ${SYSTEMC_INCLUDE_DIRS}
     )
 
     ##########################################################################################################
@@ -226,30 +342,34 @@ if(BUILD_TESTING)
     ##########################################################################################################
     # Testing the CMake config helper scripts: ###############################################################
     set(DIR_CMAKE_TEST ${CMAKE_CURRENT_BINARY_DIR}/cmaked)
+    # ########### 核心修改2：删除冗余SystemC_DIR，传递正确的Verilator头文件变量 ###########
     add_test(NAME ${PROJECT_NAME}:configure:test/fiapp-cmake
-        COMMAND ${CMAKE_COMMAND} "-S ${CMAKE_CURRENT_SOURCE_DIR}/fiapp" "-B ${DIR_CMAKE_TEST}"
-            "-D CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
-            "-D CMAKE_CXX_STANDARD=${CMAKE_CXX_STANDARD}"
-            "-D VRTLMOD_ROOT=${CMAKE_BINARY_DIR}"
-            "-D SystemC_DIR=\'${SystemC_DIR}\'"
-            "-D SystemCLanguage_DIR=\'${SystemCLanguage_DIR}\'"
+    COMMAND bash -c "mkdir -p ${DIR_CMAKE_TEST} && \
+    ${CMAKE_COMMAND} -S ${CMAKE_CURRENT_SOURCE_DIR}/fiapp -B ${DIR_CMAKE_TEST} \
+    -D CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE} \
+    -D CMAKE_CXX_STANDARD=${CMAKE_CXX_STANDARD} \
+    -D VRTLMOD_ROOT=${CMAKE_BINARY_DIR} \
+    -D SystemCLanguage_DIR=${SystemCLanguage_DIR} \
+    -D VERILATOR_INCLUDE_DIRECTORY=${VERILATOR_INCLUDE_DIRECTORY}"
     )
     set_tests_properties(${PROJECT_NAME}:configure:test/fiapp-cmake
-        PROPERTIES
-        DEPENDS ${PROJECT_NAME}:build
-        ENVIRONMENT VERILATOR_ROOT=$ENV{VERILATOR_ROOT}
+    PROPERTIES
+    DEPENDS ${PROJECT_NAME}:build
+    ENVIRONMENT "VERILATOR_ROOT=$ENV{VERILATOR_ROOT};CPLUS_INCLUDE_PATH=$ENV{CPLUS_INCLUDE_PATH};LD_LIBRARY_PATH=$ENV{LD_LIBRARY_PATH}"
     )
     add_test(NAME ${PROJECT_NAME}:test/fiapp-cmake
-        COMMAND ${CMAKE_COMMAND} --build ${DIR_CMAKE_TEST}
+    COMMAND ${CMAKE_COMMAND} --build ${DIR_CMAKE_TEST} ${PARALLEL_BUILD}
     )
     set_tests_properties(${PROJECT_NAME}:test/fiapp-cmake
-        PROPERTIES DEPENDS ${PROJECT_NAME}:configure:test/fiapp-cmake
+    PROPERTIES DEPENDS ${PROJECT_NAME}:configure:test/fiapp-cmake
     )
     add_test(NAME run:test/fiapp-cmake
-        COMMAND
-        ${DIR_CMAKE_TEST}/fiapp-cmake-test cm-diff.csv
+    COMMAND
+    ${DIR_CMAKE_TEST}/fiapp-cmake-test cm-diff.csv
     )
     set_tests_properties(run:test/fiapp-cmake
-        PROPERTIES DEPENDS ${PROJECT_NAME}:test/fiapp-cmake
+    PROPERTIES DEPENDS ${PROJECT_NAME}:test/fiapp-cmake
     )
+    ##########################################################################################################
+
 endif()
