@@ -25,6 +25,7 @@
 #include <iomanip>
 #include <iostream>
 #include <climits>
+#include <functional>
 
 ////////////////////////////////////////////////////////////////////////////////
 // SensitivityMap Implementation
@@ -314,16 +315,32 @@ SignalSensitivity SensitivityMap::get_signal_sensitivity(const std::string& sign
 ////////////////////////////////////////////////////////////////////////////////
 
 std::string compute_propagation_fingerprint(const InjectionRecord& record) {
+    // Build a canonical string from the output port differentials across all
+    // observation cycles, in chronological order.
+    // Only cycles with at least one non-zero output port diff contribute.
+    // Format per cycle: "C{cycle}:port0_valid={v},port1_valid={v},port0_data={v},port1_data={v}"
+    static const std::vector<std::string> PORT_NAMES = {
+        "port0_valid", "port1_valid", "port0_data", "port1_data"
+    };
+
+    std::stringstream raw;
+    for (size_t cycle = 0; cycle < record.output_diff_matrix.size(); ++cycle) {
+        const auto& diff_map = record.output_diff_matrix[cycle];
+        if (diff_map.empty()) continue;
+        raw << "C" << cycle << ":";
+        for (const auto& port : PORT_NAMES) {
+            auto it = diff_map.find(port);
+            raw << port << "=";
+            raw << (it != diff_map.end() ? it->second : "0") << ",";
+        }
+    }
+
+    // Hash the canonical string using std::hash<std::string> and format as
+    // a fixed-width 16-digit hex value (64-bit hash).
+    const std::string raw_str = raw.str();
+    const size_t hash_val = std::hash<std::string>{}(raw_str);
     std::stringstream ss;
-
-    // Fingerprint based on: latency + duration + affected target count
-    ss << "L" << record.latency << "_";
-    ss << "D" << record.duration << "_";
-    ss << "T" << record.affected_targets.size();
-
-    // Could be extended to include output port diff pattern hash
-    // For now, use simple concatenation
-
+    ss << std::hex << std::setfill('0') << std::setw(16) << hash_val;
     return ss.str();
 }
 

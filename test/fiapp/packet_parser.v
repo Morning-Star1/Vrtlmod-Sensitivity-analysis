@@ -6,22 +6,21 @@ module packet_parser (
     input  wire        rx_valid,
     input  wire [15:0] rx_data,
     
-    // 【修改】输出全部改为 wire
     output wire [1:0]  route_dest,
     output wire [2:0]  process_cmd,
     output wire [15:0] payload_out,
     output wire        parser_valid
 );
 
-    // 【混合策略 1：显式寄存器化】用于替代不能被注入的 output 端口
+    // 隔离输出
     reg [1:0]  r_route_dest;
     reg [2:0]  r_process_cmd;
     reg [15:0] r_payload_out;
     reg        r_parser_valid;
 
-    assign route_dest  = r_route_dest;
-    assign process_cmd = r_process_cmd;
-    assign payload_out = r_payload_out;
+    assign route_dest   = r_route_dest;
+    assign process_cmd  = r_process_cmd;
+    assign payload_out  = r_payload_out;
     assign parser_valid = r_parser_valid;
 
     // FSM States
@@ -30,48 +29,57 @@ module packet_parser (
     localparam PAYLOAD = 2'b10;
     localparam DROP    = 2'b11;
 
-    // 【混合策略 2：Verilator 注解】强制暴露状态机的状态变量
+    // 【关键修改】：只保留一个 state 变量，强制暴露
     reg [1:0] state /* verilator public_flat_rw */;
-    reg [1:0] next_state /* verilator public_flat_rw */;
 
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) state <= IDLE;
-        else        state <= next_state;
-    end
-
-    // 状态转移逻辑
-    always @(*) begin
-        next_state = state;
-        case (state)
-            IDLE:    if (rx_valid) next_state = HEADER;
-            HEADER:  begin
-                if (rx_data[15:8] == 8'hAA) next_state = PAYLOAD;
-                else next_state = DROP;
-            end
-            PAYLOAD: if (!rx_valid) next_state = IDLE;
-            DROP:    if (!rx_valid) next_state = IDLE;
-            default: next_state = IDLE;
-        endcase
-    end
-
-    // 数据打拍（使用 r_ 前缀的内部寄存器）
+    // 【关键修改】：单段式状态机，彻底消除 next_state 缓冲池
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            r_route_dest <= 2'b00;
-            r_process_cmd <= 3'b000;
-            r_payload_out <= 16'd0;
+            state          <= IDLE;
+            r_route_dest   <= 2'b00;
+            r_process_cmd  <= 3'b000;
+            r_payload_out  <= 16'd0;
             r_parser_valid <= 1'b0;
         end else begin
+            // 脉冲信号默认拉低
             r_parser_valid <= 1'b0; 
             
-            if (state == HEADER && next_state == PAYLOAD) begin
-                r_route_dest  <= rx_data[1:0];   
-                r_process_cmd <= rx_data[4:2];   
-            end 
-            else if (state == PAYLOAD && rx_valid) begin
-                r_payload_out  <= rx_data;
-                r_parser_valid <= 1'b1;
-            end
+            case (state)
+                IDLE: begin
+                    if (rx_valid) begin
+                        state <= HEADER;
+                    end
+                end
+                
+                HEADER: begin
+                    // 直接在时序块中进行判断和跳转
+                    if (rx_data[15:8] == 8'hAA) begin
+                        state         <= PAYLOAD;
+                        r_route_dest  <= rx_data[1:0];   
+                        r_process_cmd <= rx_data[4:2];   
+                    end else begin
+                        state         <= DROP;
+                    end
+                end
+                
+                PAYLOAD: begin
+                    if (rx_valid) begin
+                        r_payload_out  <= rx_data;
+                        r_parser_valid <= 1'b1;
+                        // 保持在 PAYLOAD 状态
+                    end else begin
+                        state <= IDLE;
+                    end
+                end
+                
+                DROP: begin
+                    if (!rx_valid) begin
+                        state <= IDLE;
+                    end
+                end
+                
+                default: state <= IDLE;
+            endcase
         end
     end
 endmodule

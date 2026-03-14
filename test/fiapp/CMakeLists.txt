@@ -328,3 +328,23 @@ add_test(NAME fiapp_sensitivity_test
          WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
 message(STATUS "Added sensitivity analysis test target: fiapp_sensitivity_test")
+
+# ========== Router State Minimal Debug Test ==========
+add_executable(vrtlmod-router-state-minimal-debug
+    router_state_minimal_debug.cpp
+)
+target_link_libraries(vrtlmod-router-state-minimal-debug PUBLIC
+    V${ROUTER_TOP_NAME}_vrtlmod
+    ${SystemC_LIBRARIES}
+)
+target_include_directories(vrtlmod-router-state-minimal-debug PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../
+    ${VERILATOR_INCLUDE_DIRECTORY}
+    ${SYSTEMC_INCLUDE_DIRS}
+)
+set_target_properties(vrtlmod-router-state-minimal-debug PROPERTIES
+    CXX_STANDARD ${CMAKE_CXX_STANDARD}
+    CXX_STANDARD_REQUIRED ON
+)
+
+message(STATUS "Added router state minimal debug test")

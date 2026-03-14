@@ -13,17 +13,23 @@ module router_top (
 );
 
     // =========================================================
-    // 【修改核心】：为顶层输入建立内部"代理靶点"并暴露
-    // 注意：使用组合逻辑（wire）以避免引入额外的流水线延迟
-    // vRTLmod 无法注入组合逻辑，但这是可以接受的，因为真正的
-    // 注入目标应该是下游模块的寄存器
+    // 【深度改造】：将输入代理从 wire 改为 reg (打一拍)
+    // 这样它们就变成了存在于 _sequent 函数中的真实 D 触发器，
+    // vRTLmod 将完美生成注入钩子，彻底解决"模式4:无注入钩子"问题。
     // =========================================================
-    wire        internal_rx_valid /* verilator public_flat_rw */;
-    wire [15:0] internal_rx_data  /* verilator public_flat_rw */;
+    reg        internal_rx_valid /* verilator public_flat_rw */;
+    reg [15:0] internal_rx_data  /* verilator public_flat_rw */;
 
-    // 将外部引脚的值赋给内部代理线网
-    assign internal_rx_valid = rx_valid;
-    assign internal_rx_data  = rx_data;
+    // 用纯时序逻辑采样外部输入
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            internal_rx_valid <= 1'b0;
+            internal_rx_data  <= 16'd0;
+        end else begin
+            internal_rx_valid <= rx_valid;
+            internal_rx_data  <= rx_data;
+        end
+    end
 
     // =========================================================
     // 内部互联线
@@ -37,12 +43,12 @@ module router_top (
     wire        alu_vld;
 
     // =========================================================
-    // 子模块例化：注意这里传入的是 internal_xxx 代理线网
+    // 子模块例化
     // =========================================================
     packet_parser u_parser (
         .clk(clk), .rst_n(rst_n), 
-        .rx_valid(internal_rx_valid),  // <--- 使用代理线网
-        .rx_data(internal_rx_data),    // <--- 使用代理线网
+        .rx_valid(internal_rx_valid),  // <--- 连接到内部打拍后的寄存器
+        .rx_data(internal_rx_data),    // <--- 连接到内部打拍后的寄存器
         .route_dest(parse_route), .process_cmd(parse_cmd), 
         .payload_out(parse_payload), .parser_valid(parse_vld)
     );

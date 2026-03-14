@@ -22,6 +22,7 @@
 #include "Vrouter_top_vrtlmod_diffapi.hpp"
 #include "Vrouter_top_vrtlmodapi.hpp"
 #include "Vrouter_top.h"
+#include "Vrouter_top___024root.h"
 #include "verilated.h"
 #include "../sensitivity_analysis.hpp"
 
@@ -30,7 +31,7 @@
 #include <string>
 #include <iomanip>
 
-int main(int argc, char *argv[])
+int sc_main(int argc, char *argv[])
 {
     if (argc < 2) {
         std::cerr << "Usage: " << argv[0] << " <output_json>" << std::endl;
@@ -43,8 +44,8 @@ int main(int argc, char *argv[])
     std::cout << "Output: " << argv[1] << std::endl << std::endl;
 
     // Create faulty and reference models
-    Vrouter_topVRTLmodAPI gFault;
-    Vrouter_topVRTLmodAPI gRef;
+    Vrouter_topVRTLmodAPI gFault("Vrouter_top_fault");
+    Vrouter_topVRTLmodAPI gRef("Vrouter_top_ref");
     Vrouter_topVRTLmodAPIDifferential gDiff(gFault, gRef);
 
     // Create testbench signals for SystemC
@@ -121,6 +122,87 @@ int main(int argc, char *argv[])
     tb_rst_n.write(1);
     clockspin();
 
+    // // ======================================================================
+    // // Golden trace: run reference model alone (no injection) for 30 cycles,
+    // // print every internal signal every clock to verify stimulus & pipeline.
+    // // ======================================================================
+    // {
+    //     std::cout << "========== GOLDEN TRACE (no injection, 30 cycles) ==========" << std::endl;
+    //     // Print header
+    //     std::cout << std::left
+    //               << std::setw(5)  << "CYC"
+    //               << std::setw(10) << "rx_vld"
+    //               << std::setw(10) << "rx_data"
+    //               << std::setw(12) << "int_vld"
+    //               << std::setw(12) << "int_data"
+    //               << std::setw(8)  << "p_state"
+    //               << std::setw(10) << "p_route"
+    //               << std::setw(10) << "p_cmd"
+    //               << std::setw(12) << "p_payload"
+    //               << std::setw(10) << "p_valid"
+    //               << std::setw(10) << "a_valid"
+    //               << std::setw(10) << "a_dout"
+    //               << std::setw(10) << "p0_vld"
+    //               << std::setw(10) << "p0_data"
+    //               << std::setw(10) << "p1_vld"
+    //               << std::setw(10) << "p1_data"
+    //               << std::endl;
+    //     std::cout << std::string(157, '-') << std::endl;
+
+    //     // Reset reference model
+    //     tb_rst_n.write(0);
+    //     tb_rx_valid.write(0);
+    //     tb_rx_data.write(0);
+    //     clockspin(3);
+    //     tb_rst_n.write(1);
+
+    //     for (int cycle = 0; cycle < 30; ++cycle) {
+    //         // Same 4-beat stimulus as the injection test
+    //         int packet_phase = cycle % 4;
+    //         if (packet_phase == 1) {
+    //             // 唤醒 FSM
+    //             tb_rx_valid.write(1);
+    //             tb_rx_data.write(0x0000);
+    //         } else if (packet_phase == 2) {
+    //             // 发送 Header (0xAA04 对应 cmd=001, route=00)
+    //             tb_rx_valid.write(1);
+    //             tb_rx_data.write(0xAA04);
+    //         } else if (packet_phase == 3) {
+    //             // 发送 Payload
+    //             tb_rx_valid.write(1);
+    //             tb_rx_data.write(0x1000 + (cycle << 4));
+    //         } else {
+    //             // Idle 间隔
+    //             tb_rx_valid.write(0);
+    //             tb_rx_data.write(0);
+    //         }
+
+    //         clockspin(1);
+
+    //         // Read all internal signals via rootp
+    //         auto* r = gRef.vrtl_.rootp;
+    //         std::cout << std::left
+    //                   << std::setw(5)  << cycle
+    //                   << std::setw(10) << (int)tb_rx_valid.read()
+    //                   << std::setw(10) << std::hex << (int)tb_rx_data.read().to_uint()
+    //                   << std::setw(12) << (int)r->router_top__DOT__internal_rx_valid
+    //                   << std::setw(12) << (int)r->router_top__DOT__internal_rx_data
+    //                   << std::setw(8)  << (int)r->router_top__DOT__u_parser__DOT__state
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_parser__DOT__r_route_dest
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_parser__DOT__r_process_cmd
+    //                   << std::setw(12) << (int)r->router_top__DOT__u_parser__DOT__r_payload_out
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_parser__DOT__r_parser_valid
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_alu__DOT__r_alu_valid
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_alu__DOT__r_dout
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_buffer__DOT__r_port0_vld
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_buffer__DOT__r_port0_tx
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_buffer__DOT__r_port1_vld
+    //                   << std::setw(10) << (int)r->router_top__DOT__u_buffer__DOT__r_port1_tx
+    //                   << std::dec << std::endl;
+    //     }
+    //     std::cout << "========== END GOLDEN TRACE ==========" << std::endl << std::endl;
+    // }
+
     std::cout << "Starting 3D sensitivity analysis..." << std::endl;
     std::cout << "Dimensions: Signal × Time × Propagation" << std::endl << std::endl;
 
@@ -165,13 +247,26 @@ int main(int argc, char *argv[])
 
                 // Reset circuit
                 reset();
+                // // 立即检查 reset 后的状态
+                // sc_core::sc_start(sc_core::SC_ZERO_TIME);
+                // auto* rf = gFault.vrtl_.rootp;
+                // auto* rr = gRef.vrtl_.rootp;
+                // std::cout << "After reset, state__td_ mask: " 
+                //  << (int)rf->router_top__DOT__u_parser__DOT__state__td_->mask_ 
+                //  << std::endl;
+                // std::cout << "After reset: state_fault=" << (int)rf->router_top__DOT__u_parser__DOT__state
+                //  << " state_ref=" << (int)rr->router_top__DOT__u_parser__DOT__state << std::endl;
 
+                // if (rf->router_top__DOT__u_parser__DOT__state != rr->router_top__DOT__u_parser__DOT__state) {
+                // std::cerr << "ERROR: Models not synchronized after reset!" << std::endl;
+                // }
+                target->disarm();
+                target->reset_cntr();
                 // Prepare injection (but don't arm yet)
                 if (gFault.prep_inject(*target, bit) != 0) {
                     std::cerr << "  [WARN] Failed to prep injection for bit " << bit << std::endl;
                     continue;
                 }
-
                 // ========== Unified Time-Space Loop: Stimulus + Injection + Observation ==========
                 const int total_cycles = 20;  // Total observation window
                 int last_diff_cycle = -1;
@@ -182,32 +277,62 @@ int main(int argc, char *argv[])
                     // Send packets continuously to keep the pipeline active
                     // Packet format: Header (cycle % 3 == 1), Payload (cycle % 3 == 2), Idle (cycle % 3 == 0)
 
-                    int packet_phase = cycle % 3;
+                    int packet_phase = cycle % 4;
 
                     if (packet_phase == 1) {
-                        // Send Header: 0xAA08 (header=AA, cmd=010 mask, route=00 Port0)
+                        // 节拍 1: 唤醒 FSM (触发 IDLE -> HEADER)
+                        // 此时给 valid 即可，数据是什么无所谓
                         tb_rx_valid.write(1);
-                        tb_rx_data.write(0xAA08);
+                        tb_rx_data.write(0x0000); 
                     }
                     else if (packet_phase == 2) {
-                        // Send Payload: varying data to observe different propagation patterns
+                        // 节拍 2: 发送 Header (FSM 处于 HEADER 状态，解析并触发 HEADER -> PAYLOAD)
                         tb_rx_valid.write(1);
-                        tb_rx_data.write(0x1000 + (cycle << 4));  // Varying payload
+                        tb_rx_data.write(0xAA04); // header=AA, cmd=010(掩蔽), route=00(Port0)
+                    }
+                    else if (packet_phase == 3) {
+                        // 节拍 3: 发送 Payload (FSM 处于 PAYLOAD 状态，正常处理并输出)
+                        tb_rx_valid.write(1);
+                        tb_rx_data.write(0x1000 + (cycle << 4)); // 不断变化的负载数据
                     }
                     else {
-                        // Idle cycle between packets
+                        // 节拍 0: Idle (流水线断流，FSM 退回 IDLE)
                         tb_rx_valid.write(0);
                         tb_rx_data.write(0);
                     }
 
                     // ========== Phase 2: Fault Injection (Arm at target cycle) ==========
                     if (cycle == inj_cycle) {
-                        target->arm();  // Inject fault at this exact cycle
+                    //         std::cout << "=== INJECTION CYCLE " << cycle << " ===" << std::endl;
+                    // std::cout << "Target name: " << target->get_name() << std::endl;
+                    // std::cout << "Target address: " << target << std::endl;
+    
+                    // // 检查 target 是否属于 faulty 模型
+                    // bool found_in_fault = false;
+                    // for (auto& kv : gFault.td_) {
+                    //     if (kv.second == target) {
+                    //     found_in_fault = true;
+                    //     break;
+                    //     }
+                    // }
+                    // std::cout << "Target belongs to gFault.td_: " << (found_in_fault ? "YES" : "NO") << std::endl;
+                    target->arm();  // Inject fault at this exact cycle
+                    //     std::cout << "*** ARMED at cycle " << cycle << " ***" << std::endl;
                     }
 
                     // ========== Phase 3: Clock Advance ==========
                     clockspin(1);
-
+                    // sc_core::sc_start(sc_core::SC_ZERO_TIME);
+                    // std::cout << "gFault.td_ address: " << &gFault.td_ << std::endl;
+                    // std::cout << "gRef.td_ address: " << &gRef.td_ << std::endl;
+                    // std::cout << "gDiff.td_ address: " << &gDiff.td_ << std::endl;
+                    // auto* rf = gFault.vrtl_.rootp;
+                    // auto* rr = gRef.vrtl_.rootp;
+                    // std::cout << "CYC " << cycle
+                    // << "  state_fault=" << (int)rf->router_top__DOT__u_parser__DOT__state
+                    // << "  state_ref="   << (int)rr->router_top__DOT__u_parser__DOT__state
+                    // << "  diff="        << (rf->router_top__DOT__u_parser__DOT__state ^ rr->router_top__DOT__u_parser__DOT__state)
+                    // << std::endl;
                     // ========== Phase 4: Differential Observation ==========
                     // IMPORTANT: Compute differential AFTER clock edge
                     // This ensures we capture the effect of injection that occurred in this cycle
@@ -316,4 +441,5 @@ int main(int argc, char *argv[])
     std::cout << "  - " << base_name << "_full_cycle.csv (Full-cycle differential matrix)" << std::endl;
 
     return 0;
+    
 }
