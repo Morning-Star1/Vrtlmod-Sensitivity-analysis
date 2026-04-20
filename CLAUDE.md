@@ -13,6 +13,11 @@ vRTLmod (Verilated RTL Injection Modifier) is an LLVM/Clang-based tool that auto
 
 **Key constraint**: Only supports Verilator version 4.x (tested with v4.202, v4.204, v4.228). No support for v3 or v5+.
 
+# 核心行为准则 (Strict Rules)
+
+3.【极简输出】：不要说废话，不要道歉,不要输出思考过程,不要解释基础常识。请直接给出结论或核心代码，最大程度节省冗余的输出消耗。
+
+
 ## Build Commands
 
 ### Environment Setup

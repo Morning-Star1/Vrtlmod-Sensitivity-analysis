@@ -207,7 +207,7 @@ if(BUILD_TESTING)
             ${TDIR}/fiapp/packet_parser.v
             ${TDIR}/fiapp/alu_engine.v
             ${TDIR}/fiapp/output_buffer.v
-        VERILATOR_ARGS ${VERILATE_ARGS}
+        VERILATOR_ARGS ${VERILATE_ARGS} --coverage
     )
 
     file(GLOB ROUTER_SCIN ${ROUTER_SUBDIR}/*)
@@ -225,7 +225,7 @@ if(BUILD_TESTING)
     add_custom_command(
         OUTPUT ${ROUTER_SCOUT} ${ROUTER_SUBDIR}/vrtlmod/V${ROUTER_DUT_NAME}_vrtlmodapi.hpp ${ROUTER_GENERATED_API_SRCS}
         DEPENDS sc-null ${PROJECT_NAME}-bin
-        COMMAND ${PROJECT_BINARY_DIR}/${PROJECT_NAME} ARGS --systemc --out=${ROUTER_SUBDIR}/vrtlmod ${ROUTER_SCIN} -v -- ${LLVM_TOOLS_BINARY_DIR}/clang++ -Wno-null-character -xc++ -stdlib=libstdc++ -std=c++${CMAKE_CXX_STANDARD} -I${ROUTER_SUBDIR}/vrtlmod -I${VERILATOR_INCLUDE_DIRECTORY} -I${VERILATOR_INCLUDE_DIRECTORY}/vltstd -I${CLANG_INCLUDE_DIRS} -I${SYSTEMC_INCLUDE_DIRS}
+        COMMAND ${PROJECT_BINARY_DIR}/${PROJECT_NAME} ARGS --systemc --out=${ROUTER_SUBDIR}/vrtlmod ${ROUTER_SCIN} -v -- ${LLVM_TOOLS_BINARY_DIR}/clang++ -Wno-null-character -xc++ -stdlib=libstdc++ -std=c++${CMAKE_CXX_STANDARD} -DVM_COVERAGE -I${ROUTER_SUBDIR}/vrtlmod -I${VERILATOR_INCLUDE_DIRECTORY} -I${VERILATOR_INCLUDE_DIRECTORY}/vltstd -I${CLANG_INCLUDE_DIRS} -I${SYSTEMC_INCLUDE_DIRS}
         COMMENT "executing vrtlmod for router: ${PROJECT_BINARY_DIR}/${PROJECT_NAME} --systemc --out=${ROUTER_SUBDIR}/vrtlmod ${ROUTER_SCIN_STR}"
         WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
     )
@@ -234,6 +234,7 @@ if(BUILD_TESTING)
         EXCLUDE_FROM_ALL
         ${ROUTER_SCOUT}
         /home/eda/桌面/wml/vrtlmod/verilator_install/share/verilator/include/verilated.cpp
+        /home/eda/桌面/wml/vrtlmod/verilator_install/share/verilator/include/verilated_cov.cpp
         ${ROUTER_GENERATED_API_SRCS}
     )
     target_include_directories(${PROJECT_NAME}-router-sc_vrtlmod PUBLIC
@@ -246,6 +247,8 @@ if(BUILD_TESTING)
     target_link_libraries(${PROJECT_NAME}-router-sc_vrtlmod PUBLIC
         ${SystemC_LIBRARIES}
     )
+    # VM_COVERAGE must be defined wherever verilated_cov.cpp is compiled
+    target_compile_definitions(${PROJECT_NAME}-router-sc_vrtlmod PRIVATE VM_COVERAGE)
 
     # ========== Router Sensitivity Test Executable ==========
     add_executable(${PROJECT_NAME}-router-sensitivity-test
@@ -263,6 +266,8 @@ if(BUILD_TESTING)
         ${SYSTEMC_INCLUDE_DIRS}
         ${TDIR}
     )
+    # Enable VM_COVERAGE so the test can call VerilatedCov::write()
+    target_compile_definitions(${PROJECT_NAME}-router-sensitivity-test PRIVATE VM_COVERAGE)
 
     # ========== Router Debug Test Executable ==========
     add_executable(${PROJECT_NAME}-router-debug-test

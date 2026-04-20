@@ -1,0 +1,565 @@
+<?xml version='1.0' encoding='utf-8'?>
+<vrtlmod_xml version="0.10.1">
+	<top>
+		<cell id="TOP" type="Vor1200_top___024root" decl_loc="f8:l36:c36" />
+	</top>
+	<modules>
+		<module id="Vor1200_top_or1200_top" decl_loc="f0:l14:c7">
+			<cell id="or1200_cpu" type="Vor1200_top_or1200_cpu" decl_loc="f0:l17:c29" />
+			<in id="clk_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l22:c16" />
+			<in id="rst_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l23:c16" />
+			<in id="iwb_clk_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l24:c16" />
+			<in id="iwb_rst_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l25:c16" />
+			<in id="dwb_clk_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l26:c16" />
+			<in id="dwb_rst_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l27:c16" />
+			<in id="clmode_i" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f0:l28:c16" />
+			<in id="iwb_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l29:c16" />
+			<in id="iwb_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l30:c16" />
+			<in id="iwb_rty_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l31:c16" />
+			<out id="iwb_cyc_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l32:c16" inj_loc="[f16:l26:c13]" />
+			<out id="iwb_stb_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l33:c16" inj_loc="[f16:l90:c13]" />
+			<out id="iwb_cti_o" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f0:l36:c16" inj_loc="[f16:l94:c13]" />
+			<in id="dwb_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l38:c16" />
+			<in id="dwb_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l39:c16" />
+			<in id="dwb_rty_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l40:c16" />
+			<out id="dwb_cyc_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l41:c16" inj_loc="[f16:l113:c13]" />
+			<out id="dwb_stb_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l42:c16" inj_loc="[f16:l177:c13]" />
+			<out id="dwb_we_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l43:c16" inj_loc="[f16:l134:c17, f16:l145:c21]" />
+			<out id="dwb_cti_o" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f0:l45:c16" inj_loc="[f16:l181:c13]" />
+			<in id="dbg_stall_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l47:c16" />
+			<in id="dbg_ewt_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l48:c16" />
+			<out id="dbg_lss_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f0:l49:c16" />
+			<out id="dbg_bp_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l51:c16" />
+			<in id="dbg_stb_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l52:c16" />
+			<in id="dbg_we_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l53:c16" />
+			<in id="pm_cpustall_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l55:c16" />
+			<out id="pm_clksd_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f0:l56:c16" />
+			<out id="pm_dc_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l57:c16" />
+			<out id="pm_ic_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l58:c16" />
+			<out id="pm_dmmu_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l59:c16" />
+			<out id="pm_immu_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l60:c16" />
+			<out id="pm_tt_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l61:c16" />
+			<out id="pm_cpu_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l62:c16" />
+			<out id="pm_wakeup_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l63:c16" />
+			<out id="pm_lvolt_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l64:c16" />
+			<out id="sig_tick" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l65:c16" />
+			<var id="__PVT__dcsb_stb_dc" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l66:c22" />
+			<var id="__PVT__dcsb_we_dc" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l67:c22" />
+			<var id="__PVT__dcsb_sel_dc" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f0:l68:c22" />
+			<var id="__PVT__dcsb_cab_dc" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l69:c22" />
+			<var id="__PVT__sbbiu_ack_biu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l70:c22" />
+			<var id="__PVT__sbbiu_err_biu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l71:c22" />
+			<var id="__PVT__icbiu_stb_ic" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l72:c22" />
+			<var id="__PVT__icbiu_cab_ic" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l73:c22" />
+			<var id="__PVT__icbiu_ack_biu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l74:c22" />
+			<var id="__PVT__icbiu_err_biu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l75:c22" />
+			<var id="__PVT__qmemdmmu_cycstb_dmmu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l76:c22" />
+			<var id="__PVT__qmemdmmu_ci_dmmu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l77:c22" />
+			<var id="__PVT__dcpu_err_dmmu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l78:c22" />
+			<var id="__PVT__dcpu_tag_dmmu" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f0:l79:c22" />
+			<var id="__PVT__icpu_err_immu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l80:c22" />
+			<var id="__PVT__icpu_tag_immu" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f0:l81:c22" />
+			<var id="__PVT__qmemimmu_cycstb_immu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l82:c22" />
+			<var id="__PVT__icqmem_rty_ic" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l83:c22" />
+			<var id="__PVT__icqmem_err_ic" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l84:c22" />
+			<var id="__PVT__icqmem_ack_ic" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l85:c22" />
+			<var id="__PVT__dcqmem_ack_dc" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l88:c22" />
+			<var id="__PVT__du_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l89:c22" />
+			<var id="__PVT__du_write" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l90:c22" />
+			<var id="__PVT__iwb_biu__DOT__wb_ack" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l91:c22" />
+			<var id="__PVT__iwb_biu__DOT__biu_stb_reg" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l93:c22" inj_loc="[f16:l963:c13]" />
+			<var id="__PVT__iwb_biu__DOT__biu_stb" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l94:c22" />
+			<var id="__PVT__iwb_biu__DOT__wb_stb_nxt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l95:c22" />
+			<var id="__PVT__iwb_biu__DOT__wb_cti_nxt" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f0:l96:c22" />
+			<var id="__PVT__iwb_biu__DOT__wb_ack_cnt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l97:c22" inj_loc="[f16:l89:c13]" />
+			<var id="__PVT__iwb_biu__DOT__biu_ack_cnt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l99:c22" inj_loc="[f16:l1001:c13]" />
+			<var id="__PVT__iwb_biu__DOT__wb_fsm_state_cur" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f0:l101:c22" inj_loc="[f16:l1228:c13]" />
+			<var id="__PVT__iwb_biu__DOT__wb_fsm_state_nxt" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f0:l102:c22" />
+			<var id="__PVT__dwb_biu__DOT__wb_ack" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l103:c22" />
+			<var id="__PVT__dwb_biu__DOT__biu_stb_reg" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l105:c22" inj_loc="[f16:l969:c13]" />
+			<var id="__PVT__dwb_biu__DOT__biu_stb" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l106:c22" />
+			<var id="__PVT__dwb_biu__DOT__wb_stb_nxt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l107:c22" />
+			<var id="__PVT__dwb_biu__DOT__wb_cti_nxt" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f0:l108:c22" />
+			<var id="__PVT__dwb_biu__DOT__wb_ack_cnt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l109:c22" inj_loc="[f16:l176:c13]" />
+			<var id="__PVT__dwb_biu__DOT__biu_ack_cnt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l111:c22" inj_loc="[f16:l1005:c13]" />
+			<var id="__PVT__dwb_biu__DOT__wb_fsm_state_cur" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f0:l113:c22" inj_loc="[f16:l1237:c13]" />
+			<var id="__PVT__dwb_biu__DOT__wb_fsm_state_nxt" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f0:l114:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__itlb_spr_access" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l115:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__itlb_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l116:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__itlb_done" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l117:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__fault" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l118:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__miss" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l119:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__page_cross" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l120:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__icpu_adr_select" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l121:c22" inj_loc="[f16:l997:c13]" />
+			<var id="__PVT__or1200_immu_top__DOT__itlb_en_r" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l122:c22" inj_loc="[f16:l547:c13]" />
+			<var id="__PVT__or1200_immu_top__DOT__or1200_immu_tlb__DOT__tlb_index" bases="[CData]" dim="[5:0]" cxx_type="CData" bits="6" decl_loc="f0:l125:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__or1200_immu_tlb__DOT__tlb_mr_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l126:c22" />
+			<var id="__PVT__or1200_immu_top__DOT__or1200_immu_tlb__DOT__tlb_tr_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l127:c22" />
+			<var id="__PVT__or1200_ic_top__DOT__icfsm_biu_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l130:c22" inj_loc="[f16:l1045:c13]" />
+			<var id="__PVT__or1200_ic_top__DOT__ictag_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l132:c22" />
+			<var id="__PVT__or1200_ic_top__DOT__ic_inv" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l133:c22" />
+			<var id="__PVT__or1200_ic_top__DOT__icfsm_first_miss_ack" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l135:c22" />
+			<var id="__PVT__or1200_ic_top__DOT__or1200_ic_fsm__DOT__hitmiss_eval" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l138:c22" inj_loc="[f16:l1012:c13]" />
+			<var id="__PVT__or1200_ic_top__DOT__or1200_ic_fsm__DOT__load" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l139:c22" inj_loc="[f16:l568:c17, f16:l708:c25, f16:l715:c25, f16:l737:c25, f16:l754:c25, f16:l786:c29, f16:l793:c25]" />
+			<var id="__PVT__or1200_dmmu_top__DOT__dtlb_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l142:c22" />
+			<var id="__PVT__or1200_dmmu_top__DOT__fault" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l143:c22" />
+			<var id="__PVT__or1200_dmmu_top__DOT__miss" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l144:c22" inj_loc="[f16:l1098:c13]" />
+			<var id="__PVT__or1200_dmmu_top__DOT__dtlb_done" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l145:c22" inj_loc="[f16:l960:c13]" />
+			<var id="__PVT__or1200_dmmu_top__DOT__or1200_dmmu_tlb__DOT__tlb_index" bases="[CData]" dim="[5:0]" cxx_type="CData" bits="6" decl_loc="f0:l146:c22" />
+			<var id="__PVT__or1200_dmmu_top__DOT__or1200_dmmu_tlb__DOT__tlb_mr_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l147:c22" />
+			<var id="__PVT__or1200_dmmu_top__DOT__or1200_dmmu_tlb__DOT__tlb_tr_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l148:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__dcram_we" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f0:l151:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__tagcomp_miss" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l154:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__dctag_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l155:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__dc_block_invalidate" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l156:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__dcfsm_first_miss_ack" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l157:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__or1200_dc_fsm__DOT__load_miss_ack" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l170:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__or1200_dc_fsm__DOT__store_hit_writethrough_ack" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l171:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__or1200_dc_fsm__DOT__tagram_we_end_of_loadstore_loop" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l173:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__or1200_dc_fsm__DOT__cache_inhibit_with_eval" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l174:c22" />
+			<var id="__PVT__or1200_du__DOT__du_flush_pipe_r" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f0:l175:c22" inj_loc="[f16:l1067:c13]" />
+			<out id="dbg_wp_o" bases="[SData]" dim="[10:0]" cxx_type="SData" bits="11" decl_loc="f0:l181:c16" />
+			<var id="__PVT__or1200_ic_top__DOT__ictag_addr" bases="[SData]" dim="[8:0]" cxx_type="SData" bits="9" decl_loc="f0:l183:c22" />
+			<var id="__PVT__or1200_dc_top__DOT__dctag_addr" bases="[SData]" dim="[8:0]" cxx_type="SData" bits="9" decl_loc="f0:l187:c22" />
+			<var id="__PVT__or1200_du__DOT__except_stop" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f0:l192:c23" />
+			<in id="pic_ints_i" bases="[IData]" dim="[19:0]" cxx_type="IData" bits="20" decl_loc="f0:l193:c16" />
+			<in id="iwb_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l194:c16" />
+			<out id="iwb_adr_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l195:c16" inj_loc="[f16:l53:c17, f16:l87:c17]" />
+			<out id="iwb_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l196:c16" />
+			<in id="dwb_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l197:c16" />
+			<out id="dwb_adr_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l198:c16" inj_loc="[f16:l140:c17, f16:l174:c17]" />
+			<out id="dwb_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l199:c16" />
+			<in id="dbg_adr_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l200:c16" />
+			<in id="dbg_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l201:c16" />
+			<var id="__PVT__qmemdmmu_adr_dmmu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l203:c23" />
+			<var id="__PVT__icpu_adr_immu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l204:c23" inj_loc="[f16:l1107:c13]" />
+			<var id="__PVT__qmemimmu_adr_immu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l205:c23" />
+			<var id="__PVT__icqmem_dat_ic" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l206:c23" />
+			<var id="__PVT__or1200_immu_top__DOT__itlb_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l207:c23" />
+			<var id="__PVT__or1200_immu_top__DOT__icpu_adr_default" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l208:c23" inj_loc="[f16:l552:c17, f16:l591:c21, f16:l594:c21]" />
+			<var id="__PVT__or1200_immu_top__DOT__icpu_vpn_r" bases="[IData]" dim="[18:0]" cxx_type="IData" bits="19" decl_loc="f0:l209:c23" inj_loc="[f16:l551:c17, f16:l587:c17]" />
+			<var id="__PVT__or1200_ic_top__DOT__ic_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l212:c23" />
+			<var id="__PVT__or1200_dc_top__DOT__to_dcram" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l216:c23" />
+			<var id="__PVT__or1200_dc_top__DOT__dc_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f0:l220:c23" />
+			<var id="__PVT__or1200_pic__DOT__um_ints" bases="[IData]" dim="[19:0]" cxx_type="IData" bits="20" decl_loc="f0:l226:c23" />
+			</module>
+		<module id="Vor1200_top___024root" decl_loc="f1:l14:c7">
+			<in id="clk_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l20:c12" />
+			<in id="rst_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l21:c12" />
+			<in id="iwb_clk_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l22:c12" />
+			<in id="iwb_rst_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l23:c12" />
+			<in id="dwb_clk_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l24:c12" />
+			<in id="dwb_rst_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l25:c12" />
+			<in id="clmode_i" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f1:l26:c12" />
+			<in id="iwb_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l27:c12" />
+			<in id="iwb_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l28:c12" />
+			<in id="iwb_rty_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l29:c12" />
+			<out id="iwb_cyc_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l30:c12" inj_loc="[f9:l20:c13]" />
+			<out id="iwb_stb_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l31:c12" inj_loc="[f9:l21:c13]" />
+			<out id="iwb_cti_o" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f1:l34:c12" inj_loc="[f9:l22:c13]" />
+			<in id="dwb_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l36:c12" />
+			<in id="dwb_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l37:c12" />
+			<in id="dwb_rty_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l38:c12" />
+			<out id="dwb_cyc_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l39:c12" inj_loc="[f9:l34:c13]" />
+			<out id="dwb_stb_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l40:c12" inj_loc="[f9:l35:c13]" />
+			<out id="dwb_we_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l41:c12" inj_loc="[f9:l32:c13]" />
+			<out id="dwb_cti_o" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f1:l43:c12" inj_loc="[f9:l36:c13]" />
+			<in id="dbg_stall_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l45:c12" />
+			<in id="dbg_ewt_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l46:c12" />
+			<out id="dbg_lss_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f1:l47:c12" />
+			<in id="dbg_stb_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l50:c12" />
+			<in id="dbg_we_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l51:c12" />
+			<in id="pm_cpustall_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l53:c12" />
+			<out id="pm_clksd_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f1:l54:c12" />
+			<out id="pm_dc_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l55:c12" />
+			<out id="pm_ic_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l56:c12" />
+			<out id="pm_dmmu_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l57:c12" />
+			<out id="pm_immu_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l58:c12" />
+			<out id="pm_tt_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l59:c12" />
+			<out id="pm_cpu_gate_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l60:c12" />
+			<out id="pm_wakeup_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l61:c12" />
+			<out id="pm_lvolt_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f1:l62:c12" />
+			<out id="dbg_wp_o" bases="[SData]" dim="[10:0]" cxx_type="SData" bits="11" decl_loc="f1:l70:c12" />
+			<in id="pic_ints_i" bases="[IData]" dim="[19:0]" cxx_type="IData" bits="20" decl_loc="f1:l71:c12" />
+			<in id="iwb_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l72:c12" />
+			<out id="iwb_adr_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l73:c12" inj_loc="[f9:l19:c13]" />
+			<out id="iwb_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l74:c12" />
+			<in id="dwb_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l75:c12" />
+			<out id="dwb_adr_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l76:c12" inj_loc="[f9:l33:c13]" />
+			<in id="dbg_adr_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l78:c12" />
+			<in id="dbg_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f1:l79:c12" />
+			<cell id="or1200_top" type="Vor1200_top_or1200_top" decl_loc="f1:l17:c29" />
+		</module>
+		<module id="Vor1200_top_or1200_cpu" decl_loc="f2:l17:c7">
+			<cell id="or1200_ctrl" type="Vor1200_top_or1200_ctrl" decl_loc="f2:l20:c30" />
+			<cell id="or1200_rf" type="Vor1200_top_or1200_rf" decl_loc="f2:l21:c28" />
+			<cell id="or1200_sprs" type="Vor1200_top_or1200_sprs" decl_loc="f2:l22:c30" />
+			<cell id="or1200_except" type="Vor1200_top_or1200_except" decl_loc="f2:l23:c32" />
+			<in id="__PVT__clk" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l28:c16" />
+			<in id="__PVT__rst" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l29:c16" />
+			<out id="__PVT__ic_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l30:c16" />
+			<out id="__PVT__icpu_cycstb_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l31:c16" />
+			<out id="__PVT__icpu_sel_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f2:l32:c16" />
+			<out id="__PVT__icpu_tag_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f2:l33:c16" />
+			<in id="__PVT__icpu_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l34:c16" />
+			<in id="__PVT__icpu_rty_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l35:c16" />
+			<in id="__PVT__icpu_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l36:c16" />
+			<in id="__PVT__icpu_tag_i" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f2:l37:c16" />
+			<out id="__PVT__immu_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l38:c16" />
+			<out id="__PVT__id_void" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l39:c16" />
+			<out id="__PVT__ex_void" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l40:c16" />
+			<out id="__PVT__ex_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l41:c16" />
+			<out id="__PVT__wb_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l42:c16" />
+			<out id="__PVT__branch_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f2:l43:c16" />
+			<out id="__PVT__ex_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l44:c16" />
+			<in id="__PVT__du_stall" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l45:c16" />
+			<in id="__PVT__du_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l46:c16" />
+			<in id="__PVT__du_write" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l47:c16" />
+			<in id="__PVT__du_flush_pipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l48:c16" />
+			<in id="__PVT__du_hwbkpt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l49:c16" />
+			<in id="__PVT__du_hwbkpt_ls_r" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l50:c16" />
+			<out id="__PVT__abort_mvspr" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l51:c16" />
+			<out id="__PVT__abort_ex" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l52:c16" />
+			<out id="__PVT__dc_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l53:c16" />
+			<out id="__PVT__dcpu_cycstb_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l54:c16" />
+			<out id="__PVT__dcpu_we_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l55:c16" />
+			<out id="__PVT__dcpu_tag_o" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f2:l57:c16" />
+			<in id="__PVT__dcpu_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l58:c16" />
+			<in id="__PVT__dcpu_rty_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l59:c16" />
+			<in id="__PVT__dcpu_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l60:c16" />
+			<in id="__PVT__dcpu_tag_i" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f2:l61:c16" />
+			<out id="__PVT__sb_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l62:c16" />
+			<out id="__PVT__dmmu_en" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l63:c16" />
+			<out id="__PVT__dc_no_writethrough" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l64:c16" />
+			<in id="__PVT__boot_adr_sel_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l65:c16" />
+			<in id="__PVT__sig_int" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l66:c16" />
+			<in id="__PVT__sig_tick" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l67:c16" />
+			<out id="__PVT__supv" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l68:c16" />
+			<out id="__PVT__spr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l69:c16" />
+			<in id="__PVT__mtspr_dc_done" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l70:c16" />
+			<var id="__PVT__genpc_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l71:c22" />
+			<var id="__PVT__if_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l72:c22" />
+			<var id="__PVT__id_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l73:c22" />
+			<var id="__PVT__ex_branch_taken" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l75:c22" />
+			<var id="__PVT__flag_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l76:c22" />
+			<var id="__PVT__lsu_stall" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l77:c22" />
+			<var id="__PVT__if_stall" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l78:c22" />
+			<var id="__PVT__genpc_refetch" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l79:c22" />
+			<var id="__PVT__except_align" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l80:c22" inj_loc="[f10:l50:c17, f10:l130:c21, f10:l133:c21]" />
+			<var id="__PVT__except_dtlbmiss" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l81:c22" />
+			<var id="__PVT__except_dmmufault" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l82:c22" />
+			<var id="__PVT__except_dbuserr" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l83:c22" />
+			<var id="__PVT__or1200_genpc__DOT__pcreg_select" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l85:c22" inj_loc="[f10:l281:c13]" />
+			<var id="__PVT__or1200_genpc__DOT__wait_lsu" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l86:c22" inj_loc="[f10:l273:c13]" />
+			<var id="__PVT__or1200_if__DOT__save_insn" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l87:c22" />
+			<var id="__PVT__or1200_if__DOT__if_bypass" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l88:c22" />
+			<var id="__PVT__or1200_if__DOT__if_bypass_reg" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l89:c22" inj_loc="[f10:l39:c13]" />
+			<var id="__PVT__or1200_if__DOT__saved" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l91:c22" inj_loc="[f10:l528:c17, f10:l532:c17, f10:l547:c17, f10:l552:c17]" />
+			<var id="__PVT__or1200_operandmuxes__DOT__saved_a" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l94:c22" inj_loc="[f10:l283:c13]" />
+			<var id="__PVT__or1200_operandmuxes__DOT__saved_b" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l95:c22" inj_loc="[f10:l279:c13]" />
+			<var id="__PVT__or1200_alu__DOT__flagcomp" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l96:c22" />
+			<var id="__PVT__or1200_alu__DOT__a_lt_b" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l97:c22" />
+			<var id="__PVT__or1200_mult_mac__DOT__ex_freeze_r" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l98:c22" inj_loc="[f10:l285:c13]" />
+			<var id="__PVT__or1200_mult_mac__DOT__mul_stall_count" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f2:l100:c22" inj_loc="[f10:l277:c13]" />
+			<var id="__PVT__or1200_mult_mac__DOT__alu_op_div" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l101:c22" inj_loc="[f10:l326:c13]" />
+			<var id="__PVT__or1200_mult_mac__DOT__div_cntr" bases="[CData]" dim="[5:0]" cxx_type="CData" bits="6" decl_loc="f2:l103:c22" inj_loc="[f10:l276:c13]" />
+			<var id="__PVT__or1200_lsu__DOT__ex_lsu_op" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f2:l105:c22" inj_loc="[f10:l58:c17, f10:l131:c21, f10:l150:c21]" />
+			<var id="__PVT__or1200_lsu__DOT__id_precalc_sum" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f2:l106:c22" />
+			<var id="__PVT__or1200_lsu__DOT__dcpu_adr_r" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f2:l107:c22" inj_loc="[f10:l59:c17, f10:l78:c21]" />
+			<var id="__PVT__or1200_freeze__DOT__multicycle_cnt" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f2:l108:c22" inj_loc="[f10:l274:c13]" />
+			<var id="__PVT__or1200_freeze__DOT__flushpipe_r" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f2:l109:c22" inj_loc="[f10:l51:c17, f10:l155:c21, f10:l158:c21]" />
+			<var id="__PVT__or1200_freeze__DOT__waiting_on" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f2:l110:c22" inj_loc="[f10:l266:c17]" />
+			<out id="__PVT__du_except_stop" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f2:l111:c16" />
+			<out id="__PVT__du_except_trig" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f2:l112:c16" />
+			<in id="__PVT__du_dsr" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f2:l113:c16" />
+			<out id="__PVT__icpu_adr_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l114:c16" />
+			<in id="__PVT__icpu_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l115:c16" />
+			<in id="__PVT__icpu_adr_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l116:c16" />
+			<out id="__PVT__id_insn" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l117:c16" />
+			<out id="__PVT__ex_insn" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l118:c16" />
+			<out id="__PVT__wb_insn" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l119:c16" />
+			<out id="__PVT__id_pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l120:c16" />
+			<out id="__PVT__ex_pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l121:c16" />
+			<out id="__PVT__wb_pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l122:c16" />
+			<out id="__PVT__spr_dat_npc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l123:c16" />
+			<out id="__PVT__rf_dataw" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l124:c16" />
+			<in id="__PVT__du_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l125:c16" />
+			<in id="__PVT__du_dat_du" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l126:c16" />
+			<in id="__PVT__du_dmr1" bases="[IData]" dim="[24:0]" cxx_type="IData" bits="25" decl_loc="f2:l127:c16" />
+			<out id="__PVT__du_dat_cpu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l128:c16" />
+			<out id="__PVT__du_lsu_store_dat" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l129:c16" />
+			<out id="__PVT__du_lsu_load_dat" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l130:c16" />
+			<out id="__PVT__dcpu_adr_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l131:c16" inj_loc="[f10:l385:c13]" />
+			<out id="__PVT__dcpu_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l132:c16" inj_loc="[f10:l427:c13]" />
+			<in id="__PVT__dcpu_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l133:c16" />
+			<out id="__PVT__spr_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l134:c16" />
+			<out id="__PVT__spr_dat_cpu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l135:c16" />
+			<in id="__PVT__spr_dat_pic" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l136:c16" />
+			<in id="__PVT__spr_dat_tt" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l137:c16" />
+			<in id="__PVT__spr_dat_pm" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l138:c16" />
+			<in id="__PVT__spr_dat_dmmu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l139:c16" />
+			<in id="__PVT__spr_dat_immu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l140:c16" />
+			<in id="__PVT__spr_dat_du" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l141:c16" />
+			<out id="__PVT__spr_cs" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l142:c16" />
+			<var id="__PVT__if_insn" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l143:c23" />
+			<var id="__PVT__muxed_a" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l144:c23" />
+			<var id="__PVT__muxed_b" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l145:c23" />
+			<var id="__PVT__wb_forw" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l146:c23" inj_loc="[f10:l44:c17, f10:l76:c21]" />
+			<var id="__PVT__operand_a" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l147:c23" inj_loc="[f10:l60:c17, f10:l209:c21, f10:l213:c21]" />
+			<var id="__PVT__operand_b" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l148:c23" inj_loc="[f10:l54:c17, f10:l180:c21, f10:l184:c21]" />
+			<var id="__PVT__alu_dataout" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l149:c23" />
+			<var id="__PVT__or1200_genpc__DOT__pcreg_default" bases="[IData]" dim="[29:0]" cxx_type="IData" bits="30" decl_loc="f2:l151:c23" inj_loc="[f10:l56:c17, f10:l190:c21, f10:l193:c21, f10:l202:c21]" />
+			<var id="__PVT__or1200_genpc__DOT__pcreg" bases="[IData]" dim="[29:0]" cxx_type="IData" bits="30" decl_loc="f2:l152:c23" inj_loc="[f10:l287:c13]" />
+			<var id="__PVT__or1200_genpc__DOT__pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l153:c23" />
+			<var id="__PVT__or1200_alu__DOT__result_sum" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l156:c23" />
+			<var id="__PVT__or1200_alu__DOT__carry_in" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l160:c23" />
+			<var id="__PVT__or1200_lsu__DOT__or1200_mem2reg__DOT__aligned" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f2:l167:c23" />
+			<var id="__PVT__or1200_mult_mac__DOT__or1200_gmultp2_32x32__DOT__p1" bases="[QData]" dim="[63:0]" cxx_type="QData" bits="64" decl_loc="f2:l170:c23" inj_loc="[f10:l62:c17, f10:l218:c17]" />
+		</module>
+		<module id="Vor1200_top_or1200_ctrl" decl_loc="f3:l12:c7">
+			<in id="__PVT__clk" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l18:c16" />
+			<in id="__PVT__rst" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l19:c16" />
+			<in id="__PVT__except_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l20:c16" />
+			<in id="__PVT__extend_flush" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l21:c16" />
+			<out id="__PVT__if_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l22:c16" />
+			<out id="__PVT__id_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l23:c16" />
+			<out id="__PVT__ex_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l24:c16" />
+			<out id="__PVT__wb_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l25:c16" />
+			<in id="__PVT__id_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l26:c16" />
+			<in id="ex_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l27:c16" />
+			<in id="wb_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l28:c16" />
+			<in id="__PVT__abort_mvspr" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l29:c16" />
+			<out id="__PVT__id_branch_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f3:l30:c16" inj_loc="[f11:l349:c17, f11:l358:c21, f11:l360:c21]" />
+			<out id="__PVT__ex_branch_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f3:l31:c16" inj_loc="[f11:l348:c17, f11:l353:c21, f11:l355:c21]" />
+			<in id="__PVT__ex_branch_taken" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l32:c16" />
+			<in id="__PVT__pc_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l33:c16" />
+			<out id="__PVT__rf_addra" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f3:l34:c16" />
+			<out id="__PVT__rf_addrb" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f3:l35:c16" />
+			<out id="__PVT__rf_rda" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l36:c16" />
+			<out id="__PVT__rf_rdb" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l37:c16" />
+			<out id="__PVT__alu_op" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f3:l38:c16" inj_loc="[f11:l24:c17, f11:l107:c21, f11:l118:c37, f11:l121:c37, f11:l124:c37, f11:l127:c37, f11:l140:c33, f11:l156:c37, f11:l161:c37, f11:l164:c37, f11:l168:c33, f11:l190:c41, f11:l193:c41, f11:l197:c37, f11:l208:c33, f11:l230:c25, f11:l247:c25, f11:l258:c33, f11:l261:c33, f11:l265:c29, f11:l281:c25]" />
+			<out id="__PVT__mac_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f3:l40:c16" />
+			<out id="__PVT__rf_addrw" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f3:l42:c16" inj_loc="[f11:l31:c17, f11:l323:c21, f11:l325:c21]" />
+			<out id="__PVT__rfwb_op" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f3:l43:c16" inj_loc="[f11:l19:c17, f11:l102:c21, f11:l117:c37, f11:l120:c37, f11:l123:c37, f11:l126:c37, f11:l139:c33, f11:l155:c37, f11:l160:c37, f11:l163:c37, f11:l167:c33, f11:l189:c41, f11:l192:c41, f11:l196:c37, f11:l200:c33, f11:l215:c25, f11:l246:c25, f11:l257:c33, f11:l260:c33, f11:l264:c29, f11:l274:c25]" />
+			<out id="__PVT__fpu_op" bases="[CData]" dim="[7:0]" cxx_type="CData" bits="8" decl_loc="f3:l44:c16" />
+			<out id="__PVT__sel_a" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f3:l45:c16" />
+			<out id="__PVT__sel_b" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f3:l46:c16" />
+			<out id="__PVT__id_lsu_op" bases="[CData]" dim="[3:0]" cxx_type="CData" bits="4" decl_loc="f3:l47:c16" />
+			<out id="__PVT__cust5_op" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f3:l48:c16" />
+			<out id="__PVT__cust5_limm" bases="[CData]" dim="[5:0]" cxx_type="CData" bits="6" decl_loc="f3:l49:c16" />
+			<in id="__PVT__du_hwbkpt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l50:c16" />
+			<out id="__PVT__multicycle" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f3:l51:c16" />
+			<out id="__PVT__wait_on" bases="[CData]" dim="[1:0]" cxx_type="CData" bits="2" decl_loc="f3:l52:c16" />
+			<in id="__PVT__wbforw_valid" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l53:c16" />
+			<out id="__PVT__sig_syscall" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l54:c16" inj_loc="[f11:l22:c17, f11:l105:c21, f11:l293:c21]" />
+			<out id="__PVT__sig_trap" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l55:c16" inj_loc="[f11:l21:c17, f11:l104:c21, f11:l291:c21]" />
+			<out id="__PVT__force_dslot_fetch" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l56:c16" />
+			<out id="__PVT__no_more_dslot" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l57:c16" />
+			<out id="__PVT__id_void" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l58:c16" />
+			<out id="__PVT__ex_void" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l59:c16" />
+			<out id="__PVT__ex_spr_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l60:c16" />
+			<out id="__PVT__ex_spr_write" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l61:c16" />
+			<in id="__PVT__du_flush_pipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l62:c16" />
+			<out id="__PVT__id_mac_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f3:l63:c16" />
+			<out id="__PVT__id_macrc_op" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l64:c16" />
+			<out id="__PVT__ex_macrc_op" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l65:c16" />
+			<out id="__PVT__rfe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l66:c16" />
+			<out id="__PVT__except_illegal" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l67:c16" inj_loc="[f11:l29:c17, f11:l110:c21, f11:l130:c33, f11:l141:c33, f11:l181:c29, f11:l210:c29, f11:l231:c25, f11:l248:c25, f11:l267:c25, f11:l282:c25]" />
+			<out id="__PVT__dc_no_writethrough" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l68:c16" />
+			<var id="__PVT__sel_imm" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f3:l70:c22" inj_loc="[f11:l17:c17, f11:l36:c21]" />
+			<in id="__PVT__if_insn" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f3:l73:c16" />
+			<out id="id_insn" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f3:l74:c16" inj_loc="[f11:l33:c17, f11:l335:c21, f11:l337:c21]" />
+			<out id="__PVT__id_simm" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f3:l77:c16" />
+			<out id="__PVT__ex_simm" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f3:l78:c16" inj_loc="[f11:l30:c17, f11:l320:c21]" />
+			<out id="__PVT__id_branch_addrtarget" bases="[IData]" dim="[31:2]" cxx_type="IData" bits="30" decl_loc="f3:l79:c16" />
+			<out id="__PVT__ex_branch_addrtarget" bases="[IData]" dim="[31:2]" cxx_type="IData" bits="30" decl_loc="f3:l80:c16" inj_loc="[f11:l26:c17, f11:l308:c21]" />
+			<in id="__PVT__id_pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f3:l81:c16" />
+			<in id="__PVT__ex_pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f3:l84:c16" />
+		</module>
+		<module id="Vor1200_top_or1200_rf" decl_loc="f4:l14:c7">
+			<cell id="rf_a" type="Vor1200_top_or1200_dpram" decl_loc="f4:l17:c31" />
+			<cell id="rf_b" type="Vor1200_top_or1200_dpram" decl_loc="f4:l18:c31" />
+			<in id="__PVT__clk" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l21:c12" />
+			<in id="__PVT__rst" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l22:c12" />
+			<in id="__PVT__cy_we_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l23:c12" />
+			<out id="__PVT__cy_we_o" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l24:c12" />
+			<in id="__PVT__supv" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l25:c12" />
+			<in id="__PVT__wb_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l26:c12" />
+			<in id="__PVT__addrw" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f4:l27:c12" />
+			<in id="__PVT__we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l28:c12" />
+			<in id="__PVT__flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l29:c12" />
+			<in id="__PVT__id_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l30:c12" />
+			<in id="__PVT__addra" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f4:l31:c12" />
+			<in id="__PVT__addrb" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f4:l32:c12" />
+			<in id="__PVT__rda" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l33:c12" />
+			<in id="__PVT__rdb" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l34:c12" />
+			<in id="__PVT__spr_cs" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l35:c12" />
+			<in id="__PVT__spr_write" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l36:c12" />
+			<in id="__PVT__du_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l37:c12" />
+			<var id="__PVT__rf_addrw" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f4:l38:c18" />
+			<var id="__PVT__rf_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l39:c18" />
+			<var id="__PVT__spr_valid" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l40:c18" />
+			<var id="__PVT__rf_ena" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l41:c18" />
+			<var id="__PVT__spr_du_cs" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l43:c18" inj_loc="[f14:l16:c13]" />
+			<var id="__PVT__spr_cs_fe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f4:l44:c18" />
+			<in id="__PVT__dataw" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l46:c12" />
+			<out id="__PVT__dataa" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l47:c12" />
+			<out id="__PVT__datab" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l48:c12" />
+			<in id="__PVT__spr_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l49:c12" />
+			<in id="__PVT__spr_dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l50:c12" />
+			<out id="__PVT__spr_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l51:c12" />
+			<var id="__PVT__rf_dataw" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f4:l52:c19" />
+		</module>
+		<module id="Vor1200_top_or1200_sprs" decl_loc="f5:l12:c7">
+			<in id="__PVT__clk" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l16:c12" />
+			<in id="__PVT__rst" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l17:c12" />
+			<in id="__PVT__flagforw" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l18:c12" />
+			<in id="__PVT__flag_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l19:c12" />
+			<out id="__PVT__flag" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l20:c12" />
+			<in id="__PVT__cyforw" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l21:c12" />
+			<in id="__PVT__cy_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l22:c12" />
+			<out id="__PVT__carry" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l23:c12" />
+			<in id="__PVT__ovforw" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l24:c12" />
+			<in id="__PVT__ov_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l25:c12" />
+			<in id="__PVT__dsx" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l26:c12" />
+			<in id="__PVT__branch_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f5:l27:c12" />
+			<in id="__PVT__ex_spr_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l28:c12" />
+			<in id="__PVT__ex_spr_write" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l29:c12" />
+			<in id="__PVT__except_started" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l30:c12" />
+			<out id="__PVT__epcr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l31:c12" />
+			<out id="__PVT__eear_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l32:c12" />
+			<out id="__PVT__esr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l33:c12" />
+			<out id="__PVT__pc_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l34:c12" />
+			<out id="__PVT__sr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l35:c12" />
+			<in id="__PVT__boot_adr_sel_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l36:c12" />
+			<out id="__PVT__fpcsr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l37:c12" />
+			<out id="__PVT__spr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l38:c12" />
+			<in id="__PVT__du_read" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l39:c12" />
+			<in id="__PVT__du_write" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l40:c12" />
+			<var id="__PVT__sr_sel" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l43:c18" />
+			<var id="__PVT__epcr_sel" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l44:c18" />
+			<var id="__PVT__eear_sel" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l45:c18" />
+			<var id="__PVT__esr_sel" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l46:c18" />
+			<var id="__PVT__du_access" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f5:l47:c18" />
+			<in id="__PVT__addrofs" bases="[SData]" dim="[15:0]" cxx_type="SData" bits="16" decl_loc="f5:l48:c12" />
+			<in id="__PVT__fpcsr" bases="[SData]" dim="[11:0]" cxx_type="SData" bits="12" decl_loc="f5:l49:c12" />
+			<in id="__PVT__addrbase" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l50:c12" />
+			<in id="__PVT__dat_i" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l51:c12" />
+			<in id="epcr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l52:c12" />
+			<in id="eear" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l53:c12" />
+			<in id="esr" bases="[IData]" dim="[16:0]" cxx_type="IData" bits="17" decl_loc="f5:l54:c12" />
+			<out id="__PVT__to_wbmux" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l55:c12" />
+			<out id="__PVT__to_sr" bases="[IData]" dim="[16:0]" cxx_type="IData" bits="17" decl_loc="f5:l56:c12" />
+			<out id="sr" bases="[IData]" dim="[16:0]" cxx_type="IData" bits="17" decl_loc="f5:l57:c12" inj_loc="[f15:l38:c13]" />
+			<in id="__PVT__spr_dat_cfgr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l58:c12" />
+			<in id="__PVT__spr_dat_rf" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l59:c12" />
+			<in id="__PVT__spr_dat_npc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l60:c12" />
+			<in id="__PVT__spr_dat_ppc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l61:c12" />
+			<in id="__PVT__spr_dat_mac" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l62:c12" />
+			<in id="__PVT__spr_dat_fpu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l63:c12" />
+			<in id="__PVT__spr_dat_pic" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l64:c12" />
+			<in id="__PVT__spr_dat_tt" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l65:c12" />
+			<in id="__PVT__spr_dat_pm" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l66:c12" />
+			<in id="__PVT__spr_dat_dmmu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l67:c12" />
+			<in id="__PVT__spr_dat_immu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l68:c12" />
+			<in id="__PVT__spr_dat_du" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l69:c12" />
+			<out id="__PVT__spr_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l70:c12" />
+			<out id="__PVT__spr_dat_o" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l71:c12" />
+			<out id="__PVT__spr_cs" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l72:c12" />
+			<in id="__PVT__du_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l73:c12" />
+			<in id="__PVT__du_dat_du" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l74:c12" />
+			<out id="__PVT__du_dat_cpu" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l75:c12" />
+			<var id="__PVT__sr_reg" bases="[IData]" dim="[16:0]" cxx_type="IData" bits="17" decl_loc="f5:l76:c19" inj_loc="[f15:l20:c17, f15:l25:c21, f15:l27:c21]" />
+			<var id="__PVT__sys_data" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l77:c19" />
+			<var id="__PVT__unqualified_cs" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f5:l78:c19" />
+		</module>
+		<module id="Vor1200_top_or1200_except" decl_loc="f6:l12:c7">
+			<in id="__PVT__clk" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l18:c16" />
+			<in id="__PVT__rst" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l19:c16" />
+			<in id="__PVT__sig_ibuserr" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l20:c16" />
+			<in id="__PVT__sig_dbuserr" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l21:c16" />
+			<in id="__PVT__sig_illegal" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l22:c16" />
+			<in id="__PVT__sig_align" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l23:c16" />
+			<in id="__PVT__sig_range" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l24:c16" />
+			<in id="__PVT__sig_dtlbmiss" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l25:c16" />
+			<in id="__PVT__sig_dmmufault" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l26:c16" />
+			<in id="__PVT__sig_int" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l27:c16" />
+			<in id="__PVT__sig_syscall" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l28:c16" />
+			<in id="__PVT__sig_trap" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l29:c16" />
+			<in id="__PVT__sig_itlbmiss" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l30:c16" />
+			<in id="__PVT__sig_immufault" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l31:c16" />
+			<in id="__PVT__sig_tick" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l32:c16" />
+			<in id="__PVT__ex_branch_taken" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l33:c16" />
+			<in id="__PVT__genpc_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l34:c16" />
+			<in id="__PVT__id_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l35:c16" />
+			<in id="__PVT__ex_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l36:c16" />
+			<in id="__PVT__wb_freeze" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l37:c16" />
+			<in id="__PVT__if_stall" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l38:c16" />
+			<in id="__PVT__id_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l39:c16" />
+			<in id="__PVT__ex_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l40:c16" />
+			<out id="except_flushpipe" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l42:c16" />
+			<out id="__PVT__except_start" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l44:c16" />
+			<out id="__PVT__except_started" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l45:c16" />
+			<in id="__PVT__ex_void" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l46:c16" />
+			<out id="__PVT__abort_mvspr" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l47:c16" />
+			<in id="__PVT__branch_op" bases="[CData]" dim="[2:0]" cxx_type="CData" bits="3" decl_loc="f6:l48:c16" />
+			<in id="__PVT__epcr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l49:c16" />
+			<in id="__PVT__eear_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l50:c16" />
+			<in id="__PVT__esr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l51:c16" />
+			<in id="__PVT__pc_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l52:c16" />
+			<in id="__PVT__du_hwbkpt" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l53:c16" />
+			<in id="__PVT__du_hwbkpt_ls_r" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l54:c16" />
+			<in id="__PVT__sr_we" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l55:c16" />
+			<out id="__PVT__abort_ex" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l56:c16" />
+			<in id="__PVT__icpu_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l57:c16" />
+			<in id="__PVT__icpu_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l58:c16" />
+			<in id="__PVT__dcpu_ack_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l59:c16" />
+			<in id="__PVT__dcpu_err_i" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l60:c16" />
+			<in id="__PVT__sig_fp" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l61:c16" />
+			<in id="__PVT__fpcsr_fpee" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l62:c16" />
+			<var id="__PVT__range_pending" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l74:c22" />
+			<var id="__PVT__sr_ted" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f6:l84:c22" />
+			<out id="__PVT__except_stop" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f6:l85:c16" />
+			<out id="__PVT__except_trig" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f6:l86:c16" />
+			<in id="__PVT__du_dsr" bases="[SData]" dim="[13:0]" cxx_type="SData" bits="14" decl_loc="f6:l87:c16" />
+			<in id="__PVT__if_pc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f6:l88:c16" />
+			<out id="__PVT__spr_dat_ppc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f6:l92:c16" />
+			<out id="__PVT__spr_dat_npc" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f6:l93:c16" />
+			<in id="__PVT__datain" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f6:l94:c16" />
+			<in id="__PVT__du_dmr1" bases="[IData]" dim="[24:0]" cxx_type="IData" bits="25" decl_loc="f6:l97:c16" />
+			<in id="__PVT__to_sr" bases="[IData]" dim="[16:0]" cxx_type="IData" bits="17" decl_loc="f6:l99:c16" />
+			<in id="__PVT__sr" bases="[IData]" dim="[16:0]" cxx_type="IData" bits="17" decl_loc="f6:l100:c16" />
+			<in id="__PVT__lsu_addr" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f6:l101:c16" />
+			</module>
+		<module id="Vor1200_top_or1200_dpram" decl_loc="f7:l12:c7">
+			<in id="__PVT__clk_a" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f7:l16:c12" />
+			<in id="__PVT__clk_b" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f7:l17:c12" />
+			<in id="__PVT__ce_a" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f7:l18:c12" />
+			<in id="__PVT__addr_a" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f7:l19:c12" />
+			<in id="__PVT__ce_b" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f7:l20:c12" />
+			<in id="__PVT__we_b" bases="[CData]" dim="[0:0]" cxx_type="CData" bits="1" decl_loc="f7:l21:c12" />
+			<in id="__PVT__addr_b" bases="[CData]" dim="[4:0]" cxx_type="CData" bits="5" decl_loc="f7:l22:c12" />
+			<in id="__PVT__di_b" bases="[IData]" dim="[31:0]" cxx_type="IData" bits="32" decl_loc="f7:l25:c12" />
+			</module>
+	</modules>
+	<files>
+		<file id="f0" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_top.h" />
+		<file id="f1" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top___024root.h" />
+		<file id="f2" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_cpu.h" />
+		<file id="f3" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_ctrl.h" />
+		<file id="f4" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_rf.h" />
+		<file id="f5" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_sprs.h" />
+		<file id="f6" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_except.h" />
+		<file id="f7" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_dpram.h" />
+		<file id="f8" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top__Syms.h" />
+		<file id="f9" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top___024root__DepSet_h711c3a9a__0.cpp" />
+		<file id="f10" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_cpu__DepSet_h7b0ae57d__0.cpp" />
+		<file id="f11" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_ctrl__DepSet_h8a5e9fe6__0.cpp" />
+		<file id="f12" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_dpram__DepSet_h2fc04d7f__0.cpp" />
+		<file id="f13" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_except__DepSet_h0f816bff__0.cpp" />
+		<file id="f14" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_rf__DepSet_hb2ad3507__0.cpp" />
+		<file id="f15" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_sprs__DepSet_h71ce63f7__0.cpp" />
+		<file id="f16" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_top__DepSet_h4e7ea5ca__0.cpp" />
+		<file id="f17" path="/home/eda/桌面/wml/vrtlmod/test/OR1200/vrtlmod_out_phase1/Vor1200_top_or1200_top__DepSet_he9d9ea7f__0.cpp" />
+	</files>
+</vrtlmod_xml>

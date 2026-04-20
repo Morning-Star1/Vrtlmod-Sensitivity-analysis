@@ -8,3 +8,4 @@ doc/html/
 doc/latex/*
 doc/latex/
 **build**
+*.csv

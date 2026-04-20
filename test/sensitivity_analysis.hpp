@@ -21,7 +21,8 @@
 
 #ifndef SENSITIVITY_ANALYSIS_HPP
 #define SENSITIVITY_ANALYSIS_HPP
-
+#include <iostream>
+#include <ostream>
 #include "targetdictionary.hpp"
 #include <string>
 #include <vector>
@@ -39,6 +40,10 @@ struct InjectionRecord {
     std::string target_name;        // Injected signal name
     size_t target_id;               // Signal ID in td_
     unsigned bit_index;             // Injected bit index
+
+    // ========== Test Vector Dimension ==========
+    std::string vector_name;        // Test vector name (e.g., "V0_port0_ADD")
+    int vector_index;               // Test vector index (0-based)
 
     // ========== Dimension 2: Temporal Dimension ==========
     int injection_cycle;            // Clock cycle when injection occurs (key parameter!)
@@ -118,7 +123,15 @@ public:
     void export_to_json(const std::string& filename) const;
     void export_to_csv(const std::string& filename) const;
     void export_sensitivity_matrix(const std::string& filename) const;
-    void export_full_cycle_matrix(const std::string& filename) const;  // NEW: Export full-cycle differential matrix
+    void export_full_cycle_matrix(const std::string& filename) const;
+    // Per-vector propagation probability summary: signal × vector
+    void export_vector_summary(const std::string& filename) const;
+
+    // Internal-node propagation heatmap: one row per injection experiment,
+    // columns = all internal signal names × observation cycle (wide table).
+    // id_to_name maps UniqueElementTriplet::target_id_ -> signal short name.
+    void export_propagation_heatmap(const std::string& filename,
+                                    const std::map<uint16_t, std::string>& id_to_name) const;
 
     // Query functions
     std::vector<SignalSensitivity> get_top_sensitive_signals(size_t n) const;
@@ -127,7 +140,19 @@ public:
     // Get all records
     const std::vector<InjectionRecord>& get_all_records() const { return all_records_; }
     const std::map<std::string, SignalSensitivity>& get_signal_map() const { return signal_map_; }
-
+    void clear_all_records() {
+            // 1. 清空所有的注入记录明细
+            all_records_.clear();
+            
+            // 2. 清空信号统计映射表（防止旧信号的统计数据干扰下一轮工作负载）
+            // 请检查你的类中存储统计数据的变量名，通常叫 signal_stats_ 或类似的
+            signal_map_.clear(); 
+            
+            // 3. 建议执行一次内存收缩（可选，但对跑大负载有好处）
+            all_records_.shrink_to_fit();
+            
+            std::cout << ">>> SensitivityMap 数据已清空，准备开始新的工作负载..." << std::endl;
+        }
 private:
     std::map<std::string, SignalSensitivity> signal_map_;
     std::vector<InjectionRecord> all_records_;
